@@ -1,0 +1,26 @@
+name: Update batch2 site
+on:
+  push:
+    paths:
+      - '.github/workflows/update.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unzip
+        run: |
+          curl -sL --retry 3 "https://tmpfiles.org/dl/1798029366.637b891b5d376bdb/wTAi4uIXBejg/batch2_site.zip" -o /tmp/site.zip
+          ls -la /tmp/site.zip
+          unzip -oq /tmp/site.zip -d .
+          rm -f .github/workflows/update.yml
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Personalize batch 2 pages: real info, team sections, faster images"
+          git push
